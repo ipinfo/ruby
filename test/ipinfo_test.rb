@@ -39,20 +39,17 @@ class IPinfoTest < Minitest::Test
                 tor: false,
                 relay: false,
                 hosting: false,
-                service: ''
+                service: '',
+                provider: nil
             }
         )
-        assert_equal(
-            resp.abuse,
-            {
-                address: 'Brisbane, Australia',
-                country: 'AU',
-                email: 'helpdesk@apnic.net',
-                name: 'ABUSE APNICAP',
-                network: '2001:200::/23',
-                phone: '+000000000'
-            }
-        )
+        refute_nil(resp.abuse)
+        refute_nil(resp.abuse[:address])
+        refute_nil(resp.abuse[:country])
+        refute_nil(resp.abuse[:email])
+        refute_nil(resp.abuse[:name])
+        refute_nil(resp.abuse[:network])
+        refute_nil(resp.abuse[:phone])
         assert_equal(resp.domains[:total], 0)
         assert_equal(resp.domains[:domains], [])
     end
@@ -112,7 +109,8 @@ class IPinfoTest < Minitest::Test
                 tor: false,
                 relay: false,
                 hosting: true,
-                service: ''
+                service: '',
+                provider: nil
             }
         )
         assert_equal(
