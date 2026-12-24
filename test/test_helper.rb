@@ -5,6 +5,7 @@ require 'ipinfo'
 require 'ipinfo_lite'
 require 'ipinfo_core'
 require 'ipinfo_plus'
+require 'ipinfo_max'
 
 require 'minitest/autorun'
 require 'minitest/reporters'
